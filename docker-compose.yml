@@ -1,0 +1,17 @@
+version: "3"
+
+services:
+
+    webserver:
+        image: nginx:stable-perl
+        ports:
+            - 8080:80
+        volumes:
+            - ./nginx/conf.d:/etc/nginx/conf.d
+            - ./frontend/:/usr/share/nginx/html
+        networks:
+            - frontend-network
+
+networks:
+    frontend-network:
+        driver: bridge
